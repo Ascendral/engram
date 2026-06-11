@@ -44,7 +44,22 @@ contradictions that raw history leaves in context.
 1. **Floor (no memory):** only the question's final session in context.
 2. **Ceiling (stuffing):** full multi-session history in context (truncated to
    model context limit if needed; truncation rule pre-registered at lock time).
-3. **System:** the engine. Not started until 1 and 2 are committed as `[BASELINE]`.
+3. **Shelf (off-the-shelf engines):** Zep/Graphiti and Mem0 OSS, run through the
+   SAME locked harness, same model, same scoring. Vendor-published numbers
+   (Zep 71.2% vs 60.2% full-context; Mem0 claims 94.4; MemPalace claims 96.6)
+   are marketing until reproduced here and are mutually contested. The shelf
+   number this repo trusts is the one this repo measures.
+4. **System:** the engine. Not started until 1–3 are committed as `[BASELINE]`.
+
+## Build/No-Build Gate (added 2026-06-10 after prior-art game-out)
+
+If the best shelf engine meets the Success Threshold on this repo's harness,
+a from-scratch engine is NOT built — that would be rebuilding state of practice
+for the feeling of building. In that case engram's scope contracts to the
+unbenchmarked delta: local-first user-owned storage, cross-model persistence,
+forgetting policy over long horizons, persona/voice fidelity — built on top of
+the measured shelf winner. Building the engine anyway requires a goalpost-move
+commit explaining why.
 
 ## Success Threshold
 
