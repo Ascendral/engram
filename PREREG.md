@@ -1,7 +1,7 @@
 # PREREG: An autonomous memory engine recovers ≥90% of full-history-stuffing accuracy at ≤20% of its prompt tokens on a locked multi-session benchmark
 
 **Date:** 2026-06-10
-**Status:** draft — Alex locks this, not Claude. No engine code until status = locked.
+**Status:** locked — locked 2026-06-10 on Alex's explicit go-ahead ("fuck it lets build it"). Changes after this line require a goalpost-move commit.
 
 ## Hypothesis
 
@@ -16,23 +16,37 @@ contradictions that raw history leaves in context.
 
 ## Eval
 
-- **Benchmark:** LongMemEval (multi-session chat memory benchmark; ~500 probe
-  questions over constructed multi-session histories; question types include
-  single-session recall, multi-session reasoning, temporal reasoning, knowledge
-  updates, abstention). Exact version, citation, and download URL to be pinned
-  in Phase 0 before locking — VERIFY against the published artifact, do not
-  trust this draft's description from memory.
-  - Candidate secondary benchmark: LoCoMo (very-long conversational memory).
-    Decision whether to include: Phase 0, before lock.
-- **Split:** the benchmark's official test set, SHA-locked under `evals/` on
-  first download. Hooks refuse commits that modify it.
-- **Metric:** QA accuracy per the benchmark's official scoring protocol, plus
-  prompt tokens per question. If official scoring uses an LLM judge: judge
-  model + judge prompt are pinned and SHA-locked at Phase 0; all judge
-  calls logged to disk for audit. Judge-based scoring is a known bias risk —
-  accepted for comparability with published numbers, flagged in every report.
-- **Model under test:** pinned at Phase 0 (one model for all three anchors —
-  floor, ceiling, system — same model, same temperature 0, same max tokens).
+- **Benchmark (PINNED 2026-06-10):** LongMemEval, arXiv 2410.10813, MIT license.
+  Source: `https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned`
+  - `longmemeval_s_cleaned.json` — 500 instances, ~115k history tokens each.
+    SHA256 `d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442`
+  - `longmemeval_oracle.json` — same 500 instances, evidence sessions only.
+    SHA256 `821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c`
+  - Verified question types: multi-session 133, temporal-reasoning 133,
+    knowledge-update 78, single-session-user 70, single-session-assistant 56,
+    single-session-preference 30. Abstention (`_abs` ids): 30.
+  - LoCoMo: excluded from this prereg. Adding it later = separate PREREG.
+- **Split:** SHA-locked under `evals/` (aggregate hash in `evals/.locked_hash`,
+  enforced by pre-commit hook). Dev/test carve: shuffle question_ids with seed
+  42, first 50 = dev (tuning allowed), remaining 450 = test (BASELINE/EXPERIMENT
+  commits only).
+- **Metric:** QA accuracy via LLM judge using the official evaluate_qa.py
+  prompts (fetched from the LongMemEval repo 2026-06-10, embedded verbatim in
+  `src/engram/judge.py`), plus prompt tokens per question.
+  **DEVIATION from official protocol:** official judge is GPT-4o; this repo
+  has no OpenAI key, so the judge is `claude-sonnet-4-6` at temperature 0 with
+  the official prompts. All four anchors are scored by the same pinned judge,
+  so anchor-vs-anchor comparisons are internally consistent; comparisons to
+  PUBLISHED numbers are approximate and must carry this caveat every time.
+  Judge self-preference bias (Claude judging Claude) is a known risk — flagged
+  in every report. All judge calls logged to `runs/` for audit.
+- **Model under test (PINNED):** `claude-sonnet-4-6`, temperature 0,
+  max_tokens 1024, same for all anchors. Pricing pinned for cost accounting:
+  $3/M input, $15/M output.
+- **Ceiling truncation rule (PINNED):** if full history exceeds the context
+  budget (180k tokens, leaving headroom under the 200k window), drop oldest
+  whole sessions until it fits; the number of dropped sessions is recorded
+  per question in the run log.
 - **Hardware/runtime:** Mac Studio M1 Max, cloud Claude API (BYOK). Cost
   control: Phase 0 measures $ per anchor on a fixed 20-question subsample
   before any full run is authorized.
@@ -97,9 +111,12 @@ is what THIS repo measures, not what the paper claims.
 3. **Token counts are part of every reported number.** Accuracy without cost
    is half a measurement.
 
-## Pre-registered Decisions (to finalize at lock)
+## Pre-registered Decisions (FINAL at lock, 2026-06-10)
 
 - Eval runs per condition: 3 (variance from judge/model nondeterminism)
 - Temperature: 0 for model under test and judge
-- Dev/test carve: recorded at Phase 0 before first engine commit
+- Dev/test carve: seed 42 shuffle of question_ids; dev = first 50, test = 450
+- Cost subsample: 20 dev questions, stratified by question_type
+  (proportional, ≥1 per type), seed 42
 - Noise definition: 1 std dev across the 3 eval runs
+- Concurrency: 4 parallel requests; retries with exponential backoff, max 5
