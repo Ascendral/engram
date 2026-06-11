@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# commit-msg hook: enforce allowed tag prefixes.
+# Install: ln -sf ../../hooks/commit-msg .git/hooks/commit-msg
+set -euo pipefail
+
+MSG_FILE="$1"
+FIRSTLINE=$(head -1 "$MSG_FILE")
+
+ALLOWED='\[(PREREG|REPRO|BASELINE|EXPERIMENT|NEGATIVE|POSITIVE|INFRA|DOCS|FIX|REFACTOR)\]'
+
+if ! echo "$FIRSTLINE" | grep -qE "^${ALLOWED}"; then
+    echo "❌ commit-msg: first line must start with one of:" >&2
+    echo "   [PREREG] [REPRO] [BASELINE] [EXPERIMENT] [NEGATIVE] [POSITIVE]" >&2
+    echo "   [INFRA] [DOCS] [FIX] [REFACTOR]" >&2
+    echo "got: $FIRSTLINE" >&2
+    exit 1
+fi
+
+echo "✓ commit-msg tag ok"

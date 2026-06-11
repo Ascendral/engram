@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# pre-commit hook: engram anti-theater enforcement.
+# Adapted from KlomboOne/hooks/pre-commit.
+# Install: ln -sf ../../hooks/pre-commit .git/hooks/pre-commit
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+fail() {
+    echo "❌ pre-commit: $1" >&2
+    exit 1
+}
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACM || true)
+
+# Rule: pattern-specific solver functions are prohibited (KlomboAGI lesson)
+PY_MD=$(echo "$STAGED" | grep -E '\.(py|md)$' || true)
+if [ -n "$PY_MD" ]; then
+    BAD=$(echo "$PY_MD" | xargs grep -nE '^\s*def[[:space:]]+_t'ry'_' 2>/dev/null || true)
+    if [ -n "$BAD" ]; then
+        fail "prohibited pattern (_try_* function) in staged files:
+$BAD"
+    fi
+fi
+
+# Rule: no engine code until PREREG is locked by Alex
+SRC_TOUCHED=$(echo "$STAGED" | grep -E '^src/' || true)
+if [ -n "$SRC_TOUCHED" ]; then
+    if ! grep -qE '^\*\*Status:\*\* locked' PREREG.md 2>/dev/null; then
+        fail "src/ touched but PREREG.md is not 'Status: locked' — Alex locks the prereg before engine code"
+    fi
+fi
+
+# Rule: eval files cannot be modified after the SHA lock
+if [ -f evals/.locked_hash ]; then
+    EXPECTED=$(cat evals/.locked_hash)
+    ACTUAL=$(find evals -type f ! -name '.locked_hash' -exec shasum -a 256 {} + 2>/dev/null | sort | shasum -a 256 | awk '{print $1}')
+    if [ "$EXPECTED" != "$ACTUAL" ]; then
+        fail "eval data hash mismatch — locked eval files were modified. Expected $EXPECTED, got $ACTUAL"
+    fi
+fi
+
+echo "✓ pre-commit checks passed"
