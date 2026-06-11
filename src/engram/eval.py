@@ -43,7 +43,14 @@ def _call(model: str, system: str | None, prompt: str, max_tokens: int):
             if system:
                 kwargs["system"] = system
             return client.messages.create(**kwargs)
-        except (anthropic.RateLimitError, anthropic.APIStatusError, anthropic.APIConnectionError):
+        except anthropic.APIStatusError as e:
+            if e.status_code != 429 and e.status_code < 500:
+                raise  # auth/validation errors won't heal with retries
+            if attempt == MAX_RETRIES - 1:
+                raise
+            time.sleep(delay)
+            delay *= 2
+        except anthropic.APIConnectionError:
             if attempt == MAX_RETRIES - 1:
                 raise
             time.sleep(delay)
