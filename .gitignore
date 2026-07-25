@@ -3,3 +3,4 @@ evals/*.json
 __pycache__/
 *.pyc
 .env
+runs/mem0_state/
