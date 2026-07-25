@@ -1,0 +1,377 @@
+{
+ "summary": {
+  "anchor": "shelf_mem0",
+  "slice": "dev20",
+  "n": 20,
+  "model": "claude-sonnet-4-6",
+  "judge_model": "claude-sonnet-4-6",
+  "accuracy": 0.7,
+  "accuracy_by_type": {
+   "knowledge-update": 0.75,
+   "multi-session": 0.8571,
+   "single-session-assistant": 0.0,
+   "single-session-preference": 1.0,
+   "single-session-user": 0.6667,
+   "temporal-reasoning": 0.3333
+  },
+  "mean_input_tokens_per_q": 734,
+  "total_input_tokens": 14679,
+  "total_output_tokens": 2538,
+  "judge_tokens": 5675,
+  "cost_usd": 38.89,
+  "wall_seconds": 3606,
+  "truncated_questions": 0,
+  "shelf_engine": "mem0-oss 2.0.13",
+  "shelf_llm": "claude-sonnet-4-6",
+  "shelf_embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "retrieval_k": 10,
+  "ingest_input_tokens": 11372020,
+  "ingest_output_tokens": 311373,
+  "ingest_api_calls": 932,
+  "ingest_cost_usd": 38.79,
+  "memories_stored_total": 4909,
+  "memories_retrieved_mean": 10.0
+ },
+ "results": [
+  {
+   "question_id": "852ce960",
+   "question_type": "knowledge-update",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the records from our previous conversations, you were pre-approved for **$350,000** from Wells Fargo for your mortgage. It's worth noting that at one point you misremembered the amount as $400,000, but the correct pre-approval amount was indeed $350,000.",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 720,
+   "output_tokens": 68,
+   "judge_input_tokens": 232,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 228,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "603deb26",
+   "question_type": "knowledge-update",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the most recent memories from late November 2023, you've made a Negroni at home **10 times** since your friend Emma taught you how to make it!",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 691,
+   "output_tokens": 42,
+   "judge_input_tokens": 208,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 244,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "2698e78f",
+   "question_type": "knowledge-update",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the most recent memories from November 2023, you see **Dr. Smith weekly**. This is an update from earlier in the year (April 2023), when you were attending therapy sessions every two weeks.",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 610,
+   "output_tokens": 49,
+   "judge_input_tokens": 203,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 214,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "89941a93",
+   "question_type": "knowledge-update",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on your most recent session from October 10, 2023, you currently own **four bikes**:\n\n1. **Road bike** \u2013 used for long weekend rides\n2. **Mountain bike** \u2013 used for trail rides\n3. **Commuter bike** \u2013 used for daily commutes\n4. **Hybrid bike** \u2013 recently purchased\n\nYou were also planning to bring all four on your SF-to-NYC road trip!",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 945,
+   "output_tokens": 96,
+   "judge_input_tokens": 245,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 257,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "6456829e_abs",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on my memories from our conversations, I can confirm that you have **5 tomato plants** in your garden. However, I don't have any information about you growing **chili peppers** \u2014 that hasn't come up in our previous discussions.\n\nWould you like to share more about your chili pepper plants? I'd be happy to help with tips or recipes for those as well! \ud83c\udf36\ufe0f",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 704,
+   "output_tokens": 90,
+   "judge_input_tokens": 223,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 228,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "80ec1f4f_abs",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories I have from our conversations, there's no information about you visiting any museums or galleries in **December**. The visits mentioned are:\n\n- **The Modern Art Museum** \u2013 January 2026 (guided workshop)\n- **The Natural History Museum** \u2013 February 8, 2026 (with your niece)\n- **The Art Cube gallery** \u2013 February 15, 2026 ('Disrupting Reality' opening night)\n\nSo I'm unable to confirm any December visits based on the information available. It's possible you visited somewhere in December, but I don't have any record of it in our conversations.",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 724,
+   "output_tokens": 140,
+   "judge_input_tokens": 254,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 229,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "2318644b",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on your memories, you spent **over $300 per night** on your luxurious resort in Maui (Hawaii) compared to **around $30 per night** for your hostel in Tokyo.\n\nThat means you spent roughly **$270+ more per night** on accommodations in Hawaii compared to Tokyo! That's quite a significant difference, which is why you were looking for free and affordable activities and dining options in Maui to help balance out that higher accommodation cost. \ud83d\ude0a",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 636,
+   "output_tokens": 108,
+   "judge_input_tokens": 235,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 230,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "gpt4_d12ceb0e",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories I have, here are the ages:\n\n- **You:** 32 years old\n- **Mom:** 55 years old\n- **Dad:** 58 years old\n- **Grandmother:** 75 years old\n- **Grandfather:** 78 years old\n\n**Total:** 32 + 55 + 58 + 75 + 78 = **298**\n\n**Average (divided by 5 people):** 298 \u00f7 5 = **59.6 years old**",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 672,
+   "output_tokens": 125,
+   "judge_input_tokens": 254,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 216,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "d3ab962e",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on your memories, you completed:\n\n- A **3-mile loop trail** at Valley of Fire State Park (weekend of ~July 18-19, 2026)\n- A **5-mile hike** at Red Rock Canyon (~July 11-12, 2026)\n\nThose two hikes on consecutive weekends add up to a **total of 8 miles**.",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 768,
+   "output_tokens": 87,
+   "judge_input_tokens": 216,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 247,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "gpt4_59c863d7",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on my memories of our conversations, here's a rundown of the model kits you've worked on or acquired:\n\n1. **Revell F-15 Eagle** (1/48 scale) - Completed in late April/early May 2026, picked up on a whim at a hobby store\n2. **Tamiya 1/48 scale Spitfire Mk.V** - Recently completed, used for experimenting with metallic finishes and weathering\n3. **1/72 scale B-29 Bomber** - Acquired at a model show (July 2026), planned next build with photo-etching and wire details\n4. **1/24 scale 1969 Camaro** - Acquired at the same model show, planning to work on engine wiring and fuel lines\n\nThat's **4 model kits** total that have been mentioned across our conversations \u2014 2 completed and 2 planned/in progress.",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 733,
+   "output_tokens": 217,
+   "judge_input_tokens": 423,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 246,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "6456829e",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on my memories from our previous conversations, you planted:\n\n- **Tomatoes**: 5 plants\n- **Cucumbers**: 3 plants\n\nBoth have been producing abundantly for you!",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 682,
+   "output_tokens": 47,
+   "judge_input_tokens": 171,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 265,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "eaca4986",
+   "question_type": "single-session-assistant",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on my memories from our previous conversations, I can see that **one sad romantic song** was created for you (on 2023/05/28), with lyrics and melody notes structured with verses, chorus, bridge, and outro \u2014 but I only have a record of **one song**, not two.\n\nAdditionally, the memory notes that the song used **musical notes (C through B)** for the melody, but I don't have specific details stored about chord progressions for a chorus.\n\nI'm sorry I can't give you the exact chord progression you're looking for! I'd suggest **scrolling back through your chat history** to find the full details of those songs. Alternatively, I'd be happy to **create a new sad song** for you with a clearly defined chord progression if that would help! \ud83c\udfb5",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 949,
+   "output_tokens": 176,
+   "judge_input_tokens": 331,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 236,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "caf03d32",
+   "question_type": "single-session-preference",
+   "anchor": "shelf_mem0",
+   "model_answer": "# Slow Cooker Tips for Better Results! \ud83c\udf72\n\nBased on your experience so far (great job on that beef stew!), here are some key tips to level up your slow cooker game:\n\n## General Best Practices\n\n- **Don't lift the lid** during cooking - each peek adds 15-20 minutes to cook time\n- **Layer ingredients properly** - dense veggies (potatoes, carrots) go on the bottom, proteins on top\n- **Don't overfill** - keep it between half and two-thirds full for best results\n\n## For Meat Dishes\n- **Brown your meat first** for deeper flavor before adding to the slow cooker\n- Use **cheaper, tougher cuts** - they actually work better (perfect for pulled pork or pot roast!)\n\n## For Your Plant-Based Goals \ud83c\udf31\nSince you're exploring vegetarian/vegan options:\n- Add **delicate vegetables late** (spinach, peas) in the last 30 minutes\n- **Lentils and beans** are forgiving and great for beginners\n- Your **Lentil Curry and Chickpea Spinach Curry** are great next steps from beef stew!\n\n## For Your Yogurt Making \ud83e\udd5b\n- **Temperature control is crucial** - use a thermometer\n- Keep the slow cooker **well-insulated** during the 8-12 hour incubation\n- For your cashew yogurt experiments, ensure your starter culture is **fresh and active**\n\nWhat specific recipe are you struggling with most? I can give more targeted advice! \ud83d\ude0a",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 1084,
+   "output_tokens": 364,
+   "judge_input_tokens": 545,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 290,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "1d4e3b97",
+   "question_type": "single-session-preference",
+   "anchor": "shelf_mem0",
+   "model_answer": "That's great to hear! Based on what we've discussed, there's a very likely explanation for this: **you replaced your bike's chain and cassette on February 1, 2026**, and that maintenance work was already noted to have improved your bike's overall performance.\n\nHere are some reasons why that upgrade would be making a noticeable difference, especially during your group rides:\n\n- **Smoother shifting** \u2013 A new chain and cassette work together seamlessly, giving you more precise and reliable gear changes, which is especially helpful when you need to respond quickly to pace changes in a group\n- **Better power transfer** \u2013 Worn chains and cassettes lose efficiency; new components mean more of your pedaling effort actually moves the bike forward\n- **Reduced drivetrain noise** \u2013 A quieter, smoother ride can also make the experience feel more enjoyable and controlled\n\nSince you're also **tracking your performance with a Garmin bike computer**, you might be able to confirm the improvement by comparing your speed, cadence, and power output data from before and after the February 1st maintenance. That would give you a concrete look at just how much of a difference the new components are making! \ud83d\udcca\ud83d\udeb4\n\nAre you noticing any specific aspects of the performance that feel particularly improved?",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 638,
+   "output_tokens": 278,
+   "judge_input_tokens": 486,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 256,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "95bcc1c8",
+   "question_type": "single-session-user",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on my memories from our previous conversations, you watched **10 amateur comedians** perform at the open mic night. You found it inspiring to see people trying out new material!",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 568,
+   "output_tokens": 40,
+   "judge_input_tokens": 165,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 276,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "8550ddae",
+   "question_type": "single-session-user",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on my memories, last weekend you were exploring several cocktail recipes! Specifically, you were interested in:\n\n- **The Smokey Mango Mule** - a tequila-based cocktail with mango puree, lime juice, ginger liqueur, agave syrup, smoked paprika-infused simple syrup, and ginger beer. You received the full recipe with exact measurements for this one.\n\n- **Citrus-based cocktails** - particularly the **Citrus Sunrise** and **Triple Citrus Collins**, which incorporate multiple citrus fruits.\n\nYou were also looking into **brunch cocktail pairings** for dishes like eggs benedict, avocado toast, and quinoa salad with roasted vegetables.\n\nDo you need any of those recipes refreshed or are you looking to try something new? \ud83c\udf79",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 861,
+   "output_tokens": 191,
+   "judge_input_tokens": 316,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 264,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "15745da0",
+   "question_type": "single-session-user",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on my memories, you have been collecting vintage cameras for **three months** (as of July 2026), during which time you've amassed an impressive collection of **17 cameras**, including a Brownie Hawkeye and a 1960s Rolleiflex TLR among others!",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 761,
+   "output_tokens": 69,
+   "judge_input_tokens": 188,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 250,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "c8090214_abs",
+   "question_type": "temporal-reasoning",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories I have, there's no record of you purchasing an iPad. The electronics purchases I have on record are:\n\n- An **iPhone 13 Pro** from Best Buy on Black Friday (at $800)\n- A **4K TV** from Amazon on Cyber Monday (at ~$840)\n\nThere's also no mention of an iPad purchase in any of the stored memories. Could you be thinking of one of those other purchases, or perhaps the iPad was purchased on a different occasion that wasn't recorded?",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 646,
+   "output_tokens": 113,
+   "judge_input_tokens": 247,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 241,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "8077ef71",
+   "question_type": "temporal-reasoning",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on my memories, you attended a networking event on **July 25, 2026**. However, the current date is **April 4, 2022**, which is actually *before* that event in the memories \u2014 meaning that event hasn't happened yet from the current date's perspective (it's over 4 years in the future).\n\nThere may be some inconsistency with the dates in the stored memories. I'm unable to give you an accurate count of days based on the current date provided.",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 623,
+   "output_tokens": 110,
+   "judge_input_tokens": 319,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 232,
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "gpt4_93159ced",
+   "question_type": "temporal-reasoning",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories I have, I don't have specific information about your work history **prior** to joining NovaTech. I only know that you've been at NovaTech for approximately **4 years and 3 months** (as of July 2026) and that you have a research internship experience at UC Berkeley in machine learning/healthcare analytics.\n\nHowever, details about your full career timeline or roles held before NovaTech aren't available in my records. Could you share more details? I'd be happy to help with any calculations or context once I have that information!",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 664,
+   "output_tokens": 128,
+   "judge_input_tokens": 334,
+   "judge_output_tokens": 4,
+   "dropped_sessions": 0,
+   "shelf": {
+    "memories_stored": 260,
+    "memories_retrieved": 10
+   }
+  }
+ ]
+}
