@@ -110,6 +110,9 @@ def main():
     state_dir = None
     concurrency = CONCURRENCY
     if args.anchor == "shelf_mem0":
+        from .shelf import _patch_shared_embedder
+
+        _patch_shared_embedder()  # load torch ONCE on the main thread pre-fork
         state_dir = RUNS / "mem0_state" / f"{args.slice}_{stamp0}"
         state_dir.mkdir(parents=True)
         concurrency = 2  # ingestion is many API calls per question; go easy on 429s

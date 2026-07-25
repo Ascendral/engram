@@ -53,11 +53,51 @@ def ingest_usage() -> dict:
         return dict(_usage)
 
 
+# ── shared embedder: one SentenceTransformer per process, lock around encode.
+# Loading torch models concurrently in worker threads segfaulted the 2026-07-24
+# dev20 run (died in <60s, no traceback); LLM calls are the bottleneck anyway.
+_embed_lock = threading.Lock()
+_shared_st_model = None
+
+
+def _patch_shared_embedder() -> None:
+    global _shared_st_model
+    import mem0.embeddings.huggingface as _hf
+    from sentence_transformers import SentenceTransformer
+
+    if _shared_st_model is None:
+        _shared_st_model = SentenceTransformer(EMBED_MODEL)
+    shared = _shared_st_model
+
+    def _init(self, config=None):
+        from mem0.embeddings.base import EmbeddingBase
+
+        EmbeddingBase.__init__(self, config)
+        self.config.model = EMBED_MODEL
+        self.model = shared
+        self.config.embedding_dims = shared.get_sentence_embedding_dimension()
+
+    def _embed(self, text, memory_action=None):
+        with _embed_lock:
+            return shared.encode(text, convert_to_numpy=True).tolist()
+
+    def _embed_batch(self, texts, memory_action="add"):
+        if not texts:
+            return []
+        with _embed_lock:
+            return shared.encode(texts, convert_to_numpy=True).tolist()
+
+    _hf.HuggingFaceEmbedding.__init__ = _init
+    _hf.HuggingFaceEmbedding.embed = _embed
+    _hf.HuggingFaceEmbedding.embed_batch = _embed_batch
+
+
 def _memory_for(question_id: str, state_dir: Path):
     from mem0 import Memory
 
     os.environ.setdefault("MEM0_TELEMETRY", "False")
     _patch_usage_counter()
+    _patch_shared_embedder()
     cfg = {
         "llm": {
             "provider": "anthropic",
