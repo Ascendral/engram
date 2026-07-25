@@ -57,9 +57,17 @@ def _call(model: str, system: str | None, prompt: str, max_tokens: int):
             delay *= 2
 
 
-def run_question(question: dict, anchor: str) -> dict:
-    prompt, dropped = build_prompt(question, anchor)
-    resp = _call(MODEL, SYSTEM, prompt, MAX_TOKENS)
+def run_question(question: dict, anchor: str, state_dir: Path | None = None) -> dict:
+    shelf_stats = None
+    if anchor == "shelf_mem0":
+        from .shelf import SHELF_SYSTEM, build_shelf_prompt
+
+        prompt, shelf_stats = build_shelf_prompt(question, state_dir)
+        system, dropped = SHELF_SYSTEM, 0
+    else:
+        prompt, dropped = build_prompt(question, anchor)
+        system = SYSTEM
+    resp = _call(MODEL, system, prompt, MAX_TOKENS)
     answer = resp.content[0].text
     judge_resp = _call(JUDGE_MODEL, None, build_judge_prompt(question, answer), 16)
     judge_out = judge_resp.content[0].text
@@ -75,12 +83,13 @@ def run_question(question: dict, anchor: str) -> dict:
         "judge_input_tokens": judge_resp.usage.input_tokens,
         "judge_output_tokens": judge_resp.usage.output_tokens,
         "dropped_sessions": dropped,
+        **({"shelf": shelf_stats} if shelf_stats else {}),
     }
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--anchor", required=True, choices=["floor", "ceiling"])
+    ap.add_argument("--anchor", required=True, choices=["floor", "ceiling", "shelf_mem0"])
     ap.add_argument("--slice", required=True, choices=["dev20", "dev", "test"])
     args = ap.parse_args()
 
@@ -97,8 +106,15 @@ def main():
 
     print(f"anchor={args.anchor} slice={args.slice} n={len(questions)} model={MODEL}")
     t0 = time.time()
-    with ThreadPoolExecutor(CONCURRENCY) as ex:
-        results = list(ex.map(lambda q: run_question(q, args.anchor), questions))
+    stamp0 = time.strftime("%Y%m%d_%H%M%S")
+    state_dir = None
+    concurrency = CONCURRENCY
+    if args.anchor == "shelf_mem0":
+        state_dir = RUNS / "mem0_state" / f"{args.slice}_{stamp0}"
+        state_dir.mkdir(parents=True)
+        concurrency = 2  # ingestion is many API calls per question; go easy on 429s
+    with ThreadPoolExecutor(concurrency) as ex:
+        results = list(ex.map(lambda q: run_question(q, args.anchor, state_dir), questions))
 
     n = len(results)
     acc = sum(r["correct"] for r in results) / n
@@ -110,6 +126,34 @@ def main():
     jtok_in = sum(r["judge_input_tokens"] for r in results)
     jtok_out = sum(r["judge_output_tokens"] for r in results)
     cost = (tok_in + jtok_in) / 1e6 * PRICE_IN + (tok_out + jtok_out) / 1e6 * PRICE_OUT
+
+    shelf_summary = {}
+    if args.anchor == "shelf_mem0":
+        from .shelf import EMBED_MODEL, MEM0_MODEL, RETRIEVAL_K, ingest_usage
+        import mem0
+
+        # The usage counter sees every Messages.create in-process, including
+        # this runner's answer+judge calls — subtract those to isolate what
+        # mem0's ingestion/consolidation spent. Measured, not estimated.
+        total = ingest_usage()
+        ing_in = total["input_tokens"] - (tok_in + jtok_in)
+        ing_out = total["output_tokens"] - (tok_out + jtok_out)
+        ing_cost = ing_in / 1e6 * PRICE_IN + ing_out / 1e6 * PRICE_OUT
+        cost += ing_cost
+        shelf_summary = {
+            "shelf_engine": f"mem0-oss {mem0.__version__}",
+            "shelf_llm": MEM0_MODEL,
+            "shelf_embedder": EMBED_MODEL,
+            "retrieval_k": RETRIEVAL_K,
+            "ingest_input_tokens": ing_in,
+            "ingest_output_tokens": ing_out,
+            "ingest_api_calls": total["calls"] - 2 * n,
+            "ingest_cost_usd": round(ing_cost, 2),
+            "memories_stored_total": sum(r["shelf"]["memories_stored"] for r in results),
+            "memories_retrieved_mean": round(
+                sum(r["shelf"]["memories_retrieved"] for r in results) / n, 1
+            ),
+        }
 
     summary = {
         "anchor": args.anchor,
@@ -126,6 +170,7 @@ def main():
         "cost_usd": round(cost, 2),
         "wall_seconds": round(time.time() - t0),
         "truncated_questions": sum(1 for r in results if r["dropped_sessions"]),
+        **shelf_summary,
     }
     stamp = time.strftime("%Y%m%d_%H%M%S")
     prefix = "cost_gate_" if args.slice == "dev20" else ""
