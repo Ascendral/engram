@@ -92,7 +92,7 @@ def _patch_shared_embedder() -> None:
     _hf.HuggingFaceEmbedding.embed_batch = _embed_batch
 
 
-def _memory_for(question_id: str, state_dir: Path):
+def _memory_for(question_id: str, state_dir: Path, history_db_path: str | None = None):
     from mem0 import Memory
 
     os.environ.setdefault("MEM0_TELEMETRY", "False")
@@ -109,7 +109,18 @@ def _memory_for(question_id: str, state_dir: Path):
             "config": {"path": str(state_dir / question_id), "embedding_model_dims": 384},
         },
     }
+    if history_db_path:  # isolate mem0's "last messages" context from other runs
+        cfg["history_db_path"] = history_db_path
     return Memory.from_config(cfg)
+
+
+def session_messages(session: list[dict]) -> list[dict]:
+    """A session as mem0 input: verbatim user/assistant turns, nothing curated."""
+    return [
+        {"role": t["role"], "content": t["content"]}
+        for t in session
+        if t["role"] in ("user", "assistant") and t.get("content")
+    ]
 
 
 def build_shelf_prompt(question: dict, state_dir: Path) -> tuple[str, dict]:
@@ -120,16 +131,21 @@ def build_shelf_prompt(question: dict, state_dir: Path) -> tuple[str, dict]:
 
     stored = 0
     for date, session in zip(question["haystack_dates"], question["haystack_sessions"]):
-        messages = [
-            {"role": t["role"], "content": t["content"]}
-            for t in session
-            if t["role"] in ("user", "assistant") and t.get("content")
-        ]
+        messages = session_messages(session)
         if not messages:
             continue
         r = m.add(messages, user_id=qid, metadata={"session_date": date})
         stored += len(r.get("results", []))
 
+    prompt, retrieved = retrieve_prompt(question, m)
+    stats = {"memories_stored": stored, "memories_retrieved": retrieved}
+    return prompt, stats
+
+
+def retrieve_prompt(question: dict, m) -> tuple[str, int]:
+    """Search an already-ingested store for the question and render the prompt.
+    Returns (user_prompt, memories_retrieved). No LLM call is made here."""
+    qid = question["question_id"]
     hits = m.search(question["question"], filters={"user_id": qid}, top_k=RETRIEVAL_K)
     memories = hits.get("results", [])
 
@@ -144,5 +160,4 @@ def build_shelf_prompt(question: dict, state_dir: Path) -> tuple[str, dict]:
         f"Current date: {question['question_date']}\n"
         f"Question: {question['question']}"
     )
-    stats = {"memories_stored": stored, "memories_retrieved": len(memories)}
-    return prompt, stats
+    return prompt, len(memories)
