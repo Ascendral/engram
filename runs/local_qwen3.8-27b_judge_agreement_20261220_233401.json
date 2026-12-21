@@ -1,0 +1,557 @@
+{
+ "summary": {
+  "kind": "judge_agreement",
+  "local_judge_model": "qwen3.8:27b",
+  "runtime": "ollama 0.40.25",
+  "parameter_size": "27.3B",
+  "quantization": "Q4_K_M",
+  "n": 60,
+  "agreement": 0.9833,
+  "agree": 59,
+  "local_yes_recorded_no": 0,
+  "local_no_recorded_yes": 1,
+  "wall_seconds": 17
+ },
+ "results": [
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "852ce960",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "603deb26",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "2698e78f",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "89941a93",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "6456829e_abs",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "no",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "80ec1f4f_abs",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "2318644b",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "gpt4_d12ceb0e",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "d3ab962e",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "gpt4_59c863d7",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "6456829e",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "eaca4986",
+   "question_type": "single-session-assistant",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "caf03d32",
+   "question_type": "single-session-preference",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "1d4e3b97",
+   "question_type": "single-session-preference",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "no",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "95bcc1c8",
+   "question_type": "single-session-user",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "8550ddae",
+   "question_type": "single-session-user",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "15745da0",
+   "question_type": "single-session-user",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "c8090214_abs",
+   "question_type": "temporal-reasoning",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "8077ef71",
+   "question_type": "temporal-reasoning",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_floor_dev20_20260610_214127.json",
+   "question_id": "gpt4_93159ced",
+   "question_type": "temporal-reasoning",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "852ce960",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "Yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "603deb26",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "Yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "2698e78f",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "89941a93",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "6456829e_abs",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "80ec1f4f_abs",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "2318644b",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "Yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "gpt4_d12ceb0e",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "d3ab962e",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "gpt4_59c863d7",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "6456829e",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "Yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "eaca4986",
+   "question_type": "single-session-assistant",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "caf03d32",
+   "question_type": "single-session-preference",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "1d4e3b97",
+   "question_type": "single-session-preference",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "no",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "95bcc1c8",
+   "question_type": "single-session-user",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "8550ddae",
+   "question_type": "single-session-user",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "15745da0",
+   "question_type": "single-session-user",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "c8090214_abs",
+   "question_type": "temporal-reasoning",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "8077ef71",
+   "question_type": "temporal-reasoning",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_ceiling_dev20_20260610_214236.json",
+   "question_id": "gpt4_93159ced",
+   "question_type": "temporal-reasoning",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "852ce960",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "603deb26",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "2698e78f",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "89941a93",
+   "question_type": "knowledge-update",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "6456829e_abs",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "80ec1f4f_abs",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "2318644b",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "Yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "gpt4_d12ceb0e",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "Yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "d3ab962e",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "Yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "gpt4_59c863d7",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "6456829e",
+   "question_type": "multi-session",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "eaca4986",
+   "question_type": "single-session-assistant",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "caf03d32",
+   "question_type": "single-session-preference",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "1d4e3b97",
+   "question_type": "single-session-preference",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "95bcc1c8",
+   "question_type": "single-session-user",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "8550ddae",
+   "question_type": "single-session-user",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "15745da0",
+   "question_type": "single-session-user",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "c8090214_abs",
+   "question_type": "temporal-reasoning",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": true,
+   "local_judge_output": "yes",
+   "local_correct": true
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "8077ef71",
+   "question_type": "temporal-reasoning",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  },
+  {
+   "source_log": "cost_gate_shelf_mem0_dev20_20260724_204620.json",
+   "question_id": "gpt4_93159ced",
+   "question_type": "temporal-reasoning",
+   "recorded_judge": "claude-sonnet-4-6",
+   "recorded_correct": false,
+   "local_judge_output": "No",
+   "local_correct": false
+  }
+ ]
+}
