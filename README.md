@@ -113,11 +113,17 @@ fidelity, built on the measured shelf winner.
 
 ### Reproduce
 
+From the repo root:
+
 ```bash
-python -m engram.eval --anchor {floor|ceiling|shelf_mem0} --slice dev20
+pip install anthropic mem0ai sentence-transformers qdrant-client
+export ANTHROPIC_API_KEY=...
+PYTHONPATH=src python -m engram.eval --anchor floor --slice dev20
 ```
 
-Needs `ANTHROPIC_API_KEY` and the two LongMemEval files in `evals/` (not in the
-repo; source and SHA-256 hashes are in [PREREG.md](PREREG.md)). Every run writes
+`--anchor` is `floor`, `ceiling` or `shelf_mem0`. The Mem0 anchor costs about
+$39, the ceiling about $7. The July run used `mem0ai` 2.0.13. The two LongMemEval
+files go in `evals/` (not in the repo; source and SHA-256 hashes are in
+[PREREG.md](PREREG.md)). Every run writes
 a per-question log with the judge's output to `runs/`. The `dev` and `test`
 slices refuse to run until a `dev20` cost-gate log exists for that anchor.
