@@ -1,0 +1,417 @@
+{
+ "summary": {
+  "anchor": "shelf_mem0",
+  "slice": "dev20",
+  "n": 20,
+  "pinned_config": false,
+  "model": "qwen3.8:27b",
+  "judge_model": "qwen3.8:27b",
+  "runtime": "ollama 0.40.25",
+  "parameter_size": "27.3B",
+  "quantization": "Q4_K_M",
+  "num_ctx": 16384,
+  "thinking": false,
+  "accuracy": 0.7,
+  "accuracy_by_type": {
+   "knowledge-update": 0.75,
+   "multi-session": 0.8571,
+   "single-session-assistant": 0.0,
+   "single-session-preference": 0.5,
+   "single-session-user": 1.0,
+   "temporal-reasoning": 0.3333
+  },
+  "mean_input_tokens_per_q": 754,
+  "total_input_tokens": 15086,
+  "total_output_tokens": 2725,
+  "judge_tokens": 5881,
+  "cost_usd": 0.0,
+  "wall_seconds": 41,
+  "truncated_questions": 0,
+  "mean_dropped_session_fraction": 0.0,
+  "answers_cut_at_max_tokens": 0,
+  "mem0_state_source": "dev20_20260724_194614",
+  "mem0_ingestion": "reused from pinned run (claude-sonnet-4-6); not re-run here"
+ },
+ "results": [
+  {
+   "question_id": "852ce960",
+   "question_type": "knowledge-update",
+   "anchor": "shelf_mem0",
+   "model_answer": "According to your records, you were pre-approved for **$350,000** from Wells Fargo.\n\n(Note: You previously misremembered this amount as $400,000, but the correct figure on record is $350,000.)",
+   "answer_done_reason": "stop",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 812,
+   "output_tokens": 61,
+   "judge_input_tokens": 232,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 39,
+   "answer_seconds": 0.85,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "603deb26",
+   "question_type": "knowledge-update",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the most recent memory from November 30, 2023, you have made a Negroni at home **10 times** since your friend Emma taught you how to make it.",
+   "answer_done_reason": "stop",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 696,
+   "output_tokens": 44,
+   "judge_input_tokens": 216,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 48,
+   "answer_seconds": 0.69,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "2698e78f",
+   "question_type": "knowledge-update",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the most recent information from your session on November 3, 2023, you see Dr. Smith **weekly**.\n\n(Note: An earlier record from April 2023 indicated sessions were every two weeks, but the November 2023 entry updates this to a weekly schedule.)",
+   "answer_done_reason": "stop",
+   "judge_output": "yes",
+   "correct": true,
+   "input_tokens": 650,
+   "output_tokens": 65,
+   "judge_input_tokens": 224,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 48,
+   "answer_seconds": 0.85,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "89941a93",
+   "question_type": "knowledge-update",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the most recent information from your session on October 10, 2023, you currently own **four** bikes.\n\nYou previously owned three (a road bike, a mountain bike, and a commuter bike), but you recently purchased a new **hybrid bike**, bringing your total to four.",
+   "answer_done_reason": "stop",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 935,
+   "output_tokens": 66,
+   "judge_input_tokens": 221,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 51,
+   "answer_seconds": 0.94,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "6456829e_abs",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories provided, you initially planted **5 tomato plants**.\n\nHowever, the memories do not contain any information regarding how many **chili pepper** plants you planted. Therefore, I can only confirm the number for tomatoes.",
+   "answer_done_reason": "stop",
+   "judge_output": "yes",
+   "correct": true,
+   "input_tokens": 706,
+   "output_tokens": 48,
+   "judge_input_tokens": 177,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 53,
+   "answer_seconds": 0.81,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "80ec1f4f_abs",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories provided, there is no information about any museum or gallery visits in **December**.\n\nThe memories mention visits in:\n*   **January 2026**: Modern Art Museum (guided workshop)\n*   **February 2026**: Natural History Museum (with niece) and The Art Cube gallery (opening night)\n\nSince the current date in the prompt is **March 3, 2023**, and the memories reference events in **2026** (which is in the future relative to the current date, or potentially a typo in the memory dates), there are no recorded visits in December of any year.\n\nTherefore, the information is not available.",
+   "answer_done_reason": "stop",
+   "judge_output": "yes",
+   "correct": true,
+   "input_tokens": 743,
+   "output_tokens": 146,
+   "judge_input_tokens": 264,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 44,
+   "answer_seconds": 1.6,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "2318644b",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories provided:\n\n*   **Hawaii (Maui):** You booked a luxurious resort costing **over $300 per night**.\n*   **Tokyo:** You stayed in a hostel costing **around $30 per night**.\n\nTo find the difference, we subtract the Tokyo cost from the Hawaii cost:\n$300 - $30 = $270\n\nTherefore, you spent **at least $270 more per night** on accommodations in Hawaii compared to Tokyo.",
+   "answer_done_reason": "stop",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 655,
+   "output_tokens": 107,
+   "judge_input_tokens": 241,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 41,
+   "answer_seconds": 1.09,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "gpt4_d12ceb0e",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "To calculate the average age, we need the ages of all six individuals. Based on the memories provided:\n\n1.  **User:** 32 years old (turned 32 on February 12th).\n2.  **Mom:** 55 years old.\n3.  **Dad:** 58 years old.\n4.  **Grandmother:** 75 years old.\n5.  **Grandfather:** 78 years old.\n\n*Note: The memories list 5 individuals (User, Mom, Dad, Grandmother, Grandfather). The question asks for the average of \"me, my parents, and my grandparents.\" This implies 5 people total (1 + 2 + 2).*\n\n**Calculation:**\n*   Sum of ages: $32 + 55 + 58 + 75 + 78$\n*   $32 + 55 = 87$\n*   $87 + 58 = 145$\n*   $145 + 75 = 220$\n*   $220 + 78 = 298$\n\n*   Total number of people: 5\n\n*   Average: $298 / 5$\n\n$298 / 5 = 59.6$\n\nThe average age is **59.6**.",
+   "answer_done_reason": "stop",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 717,
+   "output_tokens": 302,
+   "judge_input_tokens": 436,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 45,
+   "answer_seconds": 2.49,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "d3ab962e",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories provided, you hiked on two consecutive weekends in July 2026:\n\n1.  **Weekend of approximately July 18\u201319, 2026:** You hiked a **3-mile** loop trail at Valley of Fire State Park.\n2.  **Weekend of approximately July 25\u201326, 2026 (implied as the next consecutive weekend after July 18-19, though the memory says \"late July 2026\"):** You completed a **5-mile** hike at Red Rock Canyon.\n\n*Note: There is another 5-mile hike at Red Rock Canyon mentioned for July 11\u201312, 2026, but that is not consecutive to the July 18\u201319 hike. The hike described as \"late July\" fits the consecutive weekend pattern best.*\n\nTherefore, the total distance of the hikes on those two consecutive weekends is:\n**3 miles + 5 miles = 8 miles.**",
+   "answer_done_reason": "stop",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 766,
+   "output_tokens": 219,
+   "judge_input_tokens": 351,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 49,
+   "answer_seconds": 2.13,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "gpt4_59c863d7",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories provided, you have worked on or bought the following model kits:\n\n1.  **Revell F-15 Eagle** (Picked up in late April 2026, recently finished)\n2.  **Tamiya 1/48 scale Spitfire Mk.V** (Recently completed)\n3.  **1/72 scale B-29 bomber** (Acquired at a model show, planned for next)\n4.  **1/24 scale 1969 Camaro** (Acquired at a model show, planning to work on engine details)\n\nTherefore, you have worked on or bought **4** model kits.",
+   "answer_done_reason": "stop",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 752,
+   "output_tokens": 146,
+   "judge_input_tokens": 350,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 47,
+   "answer_seconds": 1.43,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "6456829e",
+   "question_type": "multi-session",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories provided:\n\n*   **Tomatoes:** You planted **5** tomato plants.\n*   **Cucumbers:** You have **3** cucumber plants.\n\nSo, you initially planted a total of **8** plants (5 tomatoes + 3 cucumbers).",
+   "answer_done_reason": "stop",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 713,
+   "output_tokens": 62,
+   "judge_input_tokens": 192,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 47,
+   "answer_seconds": 0.85,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "eaca4986",
+   "question_type": "single-session-assistant",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories provided, there is no record of a conversation where I created **two** sad songs for you.\n\nThe only relevant memory is from **2023/05/28**, where you requested a **single** sad romantic song, and I provided one with lyrics and melody notes (using notes C through B) structured with verses, chorus, bridge, and outro. However, the specific **chord progression** for the chorus of that song is not detailed in the memory summary, only that it used notes C through B.\n\nTherefore, I cannot provide the chord progression for a \"second song\" because it does not appear in the available memories, and the specific chord details for the first song are not explicitly listed in the summary either.",
+   "answer_done_reason": "stop",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 940,
+   "output_tokens": 157,
+   "judge_input_tokens": 318,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 47,
+   "answer_seconds": 1.77,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "caf03d32",
+   "question_type": "single-session-preference",
+   "anchor": "shelf_mem0",
+   "model_answer": "Since you recently made a delicious beef stew as your first successful dish, you\u2019re off to a great start! Here are some general tips to help you get even better results with your slow cooker recipes, especially as you explore more options like the vegetarian and vegan dishes you\u2019re interested in:\n\n1.  **Don\u2019t Overfill:** Leave at least 1 inch of space at the top of the slow cooker. Overfilling can lead to uneven cooking and potential spills.\n2.  **Brown Meats First (When Possible):** Even though you\u2019re moving toward more plant-based meals, if you do use meat, browning it first adds depth of flavor. For plant-based proteins like lentils or chickpeas, toasting spices or saut\u00e9ing aromatics (onions, garlic) before adding them to the slow cooker can significantly boost flavor.\n3.  **Liquid Levels Matter:** Slow cookers retain moisture, so you need less liquid than you would for stovetop cooking. Too much liquid can result in a watery dish. Start with the recipe\u2019s amount and adjust based on your preference.\n4.  **Low and Slow is Usually Best:** For most recipes, especially stews and curries (like the Lentil Curry or Chickpea and Spinach Curry you might try), cooking on Low for 6\u20138 hours yields tender, flavorful results. High heat can make proteins tough and doesn\u2019t necessarily cook faster.\n5.  **Add Delicate Ingredients Late:** Vegetables like spinach, zucchini, or herbs can become mushy if cooked for the full 8+ hours. Add them in the last 30\u201360 minutes.\n6.  **Consistency Check:** If you\u2019re making soups or stews, check the consistency near the end. If it\u2019s too thick, add a splash of broth or water. If it\u2019s too thin, let it simmer on High for 15\u201320 minutes to reduce.\n7.  **Experiment with Yogurt:** Since you\u2019re interested in making slow cooker yogurt, remember that consistency is key. Use a thermometer to ensure the milk is heated to 180\u2013185\u00b0F and cooled to 110\u2013120\u00b0F before adding the starter. Keep it wrapped in a towel for 8\u201312 hours for the best texture.\n\nWould you like specific tips for any of the vegetarian or vegan recipes you\u2019re considering, like the Black Bean Chili or Vegan Mac and Cheese?",
+   "answer_done_reason": "stop",
+   "judge_output": "no",
+   "correct": false,
+   "input_tokens": 997,
+   "output_tokens": 515,
+   "judge_input_tokens": 691,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 51,
+   "answer_seconds": 5.68,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "1d4e3b97",
+   "question_type": "single-session-preference",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on your recent maintenance, the most likely reason your bike is performing better is that **you replaced the chain and cassette on February 1, 2026**.\n\nFresh drivetrain components (chain and cassette) significantly reduce friction and improve power transfer, which often results in a smoother, more efficient ride. This improvement would be noticeable during group rides where you might be pushing harder or maintaining higher speeds for longer periods.\n\nAdditionally, as an active cyclist who tracks performance with a Garmin bike computer, you may be subconsciously riding with more confidence and efficiency knowing your bike is in top mechanical condition.",
+   "answer_done_reason": "stop",
+   "judge_output": "yes",
+   "correct": true,
+   "input_tokens": 654,
+   "output_tokens": 124,
+   "judge_input_tokens": 329,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 45,
+   "answer_seconds": 1.77,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "95bcc1c8",
+   "question_type": "single-session-user",
+   "anchor": "shelf_mem0",
+   "model_answer": "You watched 10 amateur comedians perform at the open mic night.",
+   "answer_done_reason": "stop",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 627,
+   "output_tokens": 16,
+   "judge_input_tokens": 148,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 46,
+   "answer_seconds": 0.45,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "8550ddae",
+   "question_type": "single-session-user",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories from **May 22, 2023** (which was the previous Monday, referring to the weekend of May 20\u201321, 2023), you tried a **lavender gin fizz**.\n\nThe memory notes that you were experimenting with lavender in cocktails, attempted this specific drink, but it didn't turn out well because you lacked lavender syrup and simple syrup, so you improvised with honey and water.",
+   "answer_done_reason": "stop",
+   "judge_output": "yes",
+   "correct": true,
+   "input_tokens": 785,
+   "output_tokens": 95,
+   "judge_input_tokens": 223,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 42,
+   "answer_seconds": 1.07,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "15745da0",
+   "question_type": "single-session-user",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories provided, you have been collecting vintage cameras for **three months** as of July 2026.\n\nHowever, there is a discrepancy in the dates within the memories:\n*   The memory dated **2023/05/21** states that as of **July 2026**, you have been collecting for three months.\n*   The current date in the prompt is **2023/05/30**.\n\nIf we strictly follow the information provided in the memory (\"has been collecting for three months as of July 2026\"), the duration is **three months**. If you are asking about the duration relative to the *current* date of May 2023, the memory does not provide a start date for the collection, only a status update from a future date (July 2026). Therefore, based on the explicit statement in the memory, the answer is **three months**.",
+   "answer_done_reason": "stop",
+   "judge_output": "yes",
+   "correct": true,
+   "input_tokens": 837,
+   "output_tokens": 203,
+   "judge_input_tokens": 328,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 47,
+   "answer_seconds": 2.2,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "c8090214_abs",
+   "question_type": "temporal-reasoning",
+   "anchor": "shelf_mem0",
+   "model_answer": "The provided memories do not contain any information about the user purchasing an iPad. Therefore, it is not possible to determine how many days before buying an iPad the user attended the Holiday Market.\n\nThe information is not available.",
+   "answer_done_reason": "stop",
+   "judge_output": "Yes",
+   "correct": true,
+   "input_tokens": 703,
+   "output_tokens": 45,
+   "judge_input_tokens": 183,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 53,
+   "answer_seconds": 0.72,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "8077ef71",
+   "question_type": "temporal-reasoning",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories provided, you attended a networking event on **July 25, 2026**.\n\nHowever, the current date is listed as **April 4, 2022**.\n\nSince the event date (July 25, 2026) is in the **future** relative to the current date (April 4, 2022), it is not possible to calculate how many days *ago* it occurred. The event has not happened yet from the perspective of the current date.\n\n*(Note: There appears to be a discrepancy in the dates provided in the memories versus the current date. The memories reference events in 2026, while the current date is in 2022. If we assume the current date was intended to be in 2026, please clarify the correct current date for an accurate calculation.)*",
+   "answer_done_reason": "stop",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 686,
+   "output_tokens": 187,
+   "judge_input_tokens": 397,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 47,
+   "answer_seconds": 1.71,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  },
+  {
+   "question_id": "gpt4_93159ced",
+   "question_type": "temporal-reasoning",
+   "anchor": "shelf_mem0",
+   "model_answer": "Based on the memories provided, there is no information about your work experience **before** you started your current job at NovaTech.\n\nThe memories state that:\n*   You work at NovaTech.\n*   You have been there for approximately 4 years and 3 months as of July 2026.\n*   You have a research internship experience at UC Berkeley.\n\nHowever, the duration of any previous employment or the total time you spent working prior to joining NovaTech is not mentioned in the provided context. Therefore, the information is not available.",
+   "answer_done_reason": "stop",
+   "judge_output": "No",
+   "correct": false,
+   "input_tokens": 712,
+   "output_tokens": 117,
+   "judge_input_tokens": 320,
+   "judge_output_tokens": 2,
+   "dropped_sessions": 0,
+   "total_sessions": 42,
+   "answer_seconds": 1.37,
+   "shelf": {
+    "memories_retrieved": 10
+   }
+  }
+ ]
+}

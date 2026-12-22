@@ -23,8 +23,11 @@ def _render_session(date: str, session: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def build_prompt(question: dict, anchor: str) -> tuple[str, int]:
-    """Returns (user_prompt, dropped_sessions)."""
+def build_prompt(
+    question: dict, anchor: str, budget_tokens: int = CONTEXT_BUDGET_TOKENS
+) -> tuple[str, int]:
+    """Returns (user_prompt, dropped_sessions). budget_tokens defaults to the
+    PREREG-pinned budget; only non-pinned runs (local_eval) pass another value."""
     sessions = list(zip(question["haystack_dates"], question["haystack_sessions"]))
     if anchor == "floor":
         sessions = sessions[-1:]
@@ -39,7 +42,7 @@ def build_prompt(question: dict, anchor: str) -> tuple[str, int]:
     while True:
         history = "\n\n".join(_render_session(d, s) for d, s in sessions)
         prompt = history + question_block
-        if len(prompt) // CHARS_PER_TOKEN_EST <= CONTEXT_BUDGET_TOKENS or len(sessions) <= 1:
+        if len(prompt) // CHARS_PER_TOKEN_EST <= budget_tokens or len(sessions) <= 1:
             return prompt, dropped
         sessions = sessions[1:]  # drop oldest whole session (PREREG rule)
         dropped += 1
