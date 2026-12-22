@@ -73,9 +73,7 @@ runs have not been done.
 ### Local open model (not the pinned configuration)
 
 `qwen3.8:27b` (Q4_K_M, served by Ollama) answering and judging, same 20
-questions, one run each. The runner (`src/engram/local_eval.py`) and logs
-(`runs/local_*`) are on the
-[`local-qwen-anchors`](https://github.com/Ascendral/engram/tree/local-qwen-anchors) branch.
+questions, one run each. Runner: `src/engram/local_eval.py`. Logs: `runs/local_*`.
 
 | Anchor | Accuracy | Prompt tokens / question |
 |---|---|---|
